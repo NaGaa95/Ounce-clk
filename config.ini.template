@@ -1,0 +1,41 @@
+; Goes to /config/Ounce-clk/config.ini. Changes are picked up within a few seconds.
+
+[values]
+; How often the clocks are checked and applied, in ms (50 to 5000)
+;poll_interval_ms=300
+; Uses the highest CPU clock while core 6 or 7, the ones of the system, is fully loaded (0/1)
+;auto_cpu_boost=0
+; CPU clock while a game uses boost mode, in MHz (1523 to 1702)
+;cpu_boost_mode_mhz=1523
+; Back to stock clocks above this temperature of the SoC in °C (60 to 90, 0 = off)
+;thermal_limit_c=75
+; Lowers the CPU clock while a game doesn't need all of it (0/1), but not below the minimum in MHz (409 to 1702)
+;cpu_governor=0
+;cpu_governor_min_mhz=614
+; The same for the GPU (306 to 1389)
+;gpu_governor=0
+;gpu_governor_min_mhz=306
+; The fan: 1 = silence, 2 = the console's own control, 3 = performance, 4 = [fan_curve]
+;fan_profile=2
+; How often clocks and sensors are written to context.csv, in ms (100 to 3600000, 0 = off)
+;csv_write_interval_ms=0
+
+; Speed of the fan in percent by the temperature of the SoC in °C
+;[fan_curve]
+;40=0
+;45=20
+;50=25
+;55=35
+;60=45
+;65=60
+;70=80
+;75=100
+
+; Clocks in MHz and the fan's profile for a title. There's also handheld_charging_* and handheld_charging_official_*.
+; handheld_gpu can't be higher than 561 and handheld_mem not higher than 2133.
+;[0400F2C0115B6000]
+;docked_cpu=1702
+;docked_gpu=1224
+;docked_fan=3
+;handheld_cpu=1523
+;handheld_mem=1600
