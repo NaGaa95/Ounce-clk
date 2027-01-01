@@ -16,6 +16,8 @@
 #include "global_override_gui.h"
 #include "governor_gui.h"
 #include "misc_gui.h"
+#include "update_gui.h"
+#include "../../updater.h"
 
 #include <algorithm>
 #include <iterator>
@@ -111,6 +113,11 @@ void MainGui::refresh()
     }
 }
 
+const char* MainGui::getActionOfX()
+{
+    return Updater::GetState() == Updater::State::Available ? "Update" : nullptr;
+}
+
 bool MainGui::handleInput(u64 keysDown, u64 keysHeld, const HidTouchState& touchPos, HidAnalogStickState joyStickPosLeft, HidAnalogStickState joyStickPosRight)
 {
     if((keysDown & HidNpadButton_Y) && this->status)
@@ -118,6 +125,13 @@ bool MainGui::handleInput(u64 keysDown, u64 keysHeld, const HidTouchState& touch
         triggerRumbleClick.store(true, std::memory_order_release);
         triggerSettingsSound.store(true, std::memory_order_release);
         tsl::changeTo<DisplayGui>();
+        return true;
+    }
+    if((keysDown & HidNpadButton_X) && this->getActionOfX())
+    {
+        triggerRumbleClick.store(true, std::memory_order_release);
+        triggerSettingsSound.store(true, std::memory_order_release);
+        tsl::changeTo<UpdateGui>();
         return true;
     }
     return false;

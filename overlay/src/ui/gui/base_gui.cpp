@@ -11,12 +11,19 @@
 #include "base_gui.h"
 
 #include "../elements/base_frame.h"
+#include "check_rgba_bin.h"
 #include "logo_rgba_bin.h"
+#include "update_rgba_bin.h"
+#include "../../updater.h"
 
 #define LOGO_WIDTH 156
 #define LOGO_HEIGHT 39
 #define LOGO_X 18
 #define LOGO_Y 21
+
+#define UPDATE_X (LOGO_X + LOGO_WIDTH + 8)
+#define UPDATE_Y 31
+#define UPDATE_PIXELS 33 // 22 on the page
 
 #define VERSION_END_X (static_cast<s32>(tsl::cfg::FramebufferWidth) - LOGO_X)
 #define VERSION_Y 50
@@ -28,10 +35,10 @@ void BaseGui::preDraw(tsl::gfx::Renderer* renderer)
     const s32 versionWidth = renderer->getTextDimensions(TARGET_VERSION, false, VERSION_FONT_SIZE).first;
     renderer->drawString(TARGET_VERSION, false, VERSION_END_X - versionWidth, VERSION_Y, VERSION_FONT_SIZE, tsl::bannerVersionTextColor);
 
-    if(const char* action = this->getActionOfY())
+    const Updater::State state = Updater::GetState();
+    if(state == Updater::State::Checking || state == Updater::State::Available)
     {
-        const s32 x = 30 + static_cast<s32>(ult::backWidth.load(std::memory_order_acquire) + ult::selectWidth.load(std::memory_order_acquire));
-        renderer->drawStringWithColoredSections("\uE0E3" + ult::GAP_2 + action, false, {"\uE0E3"}, x, 693, 23, tsl::bottomTextColor, tsl::buttonColor);
+        renderer->drawBitmapNative(UPDATE_X, UPDATE_Y, UPDATE_PIXELS, UPDATE_PIXELS, state == Updater::State::Checking ? check_rgba_bin : update_rgba_bin);
     }
 }
 

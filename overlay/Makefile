@@ -55,7 +55,7 @@ ASFLAGS	:=	-g $(ARCH)
 LDFLAGS	=	-specs=$(LIBNX)/switch.specs -g $(ARCH) -flto=$(ULTRA_NPROC) -Wl,-Map,$(notdir $*.map) \
 			-Wl,-wrap,__cxa_throw -Wl,-wrap,_Unwind_Resume -Wl,-wrap,__gxx_personality_v0
 
-LIBS := -lz -lounce_core -lm
+LIBS := -lcurl -lminizip -lz -lounce_core -lm
 
 # Before the devkit's folders, which have a libkaihen as well
 CPPFLAGS := $(INCLUDE) $(CPPFLAGS)

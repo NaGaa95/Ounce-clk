@@ -14,26 +14,37 @@
 
 static Service g_ounceclkSrv;
 
-Result ounceclkIpcInitialize(void)
+static const HenPluginName g_ounceclkName = {OUNCECLK_PLUGIN_NAME};
+
+static Result openHen(Service* out)
 {
     // The loader's own session, don't close it
     Service ro;
-    Result rc = kaihenGetRoSession(&ro);
-    if(R_FAILED(rc))
-    {
-        return rc;
-    }
+    const Result rc = kaihenGetRoSession(&ro);
+    return R_FAILED(rc) ? rc : kaihenOpenHomebrewSession(&ro, out);
+}
 
+Result ounceclkIpcInitialize(void)
+{
     Service hen;
-    rc = kaihenOpenHomebrewSession(&ro, &hen);
-    if(R_FAILED(rc))
+    Result rc = openHen(&hen);
+    if(R_SUCCEEDED(rc))
     {
-        return rc;
+        rc = henOpenPlugin(&hen, &g_ounceclkName, &g_ounceclkSrv);
+        serviceClose(&hen);
     }
+    return rc;
+}
 
-    const HenPluginName name = {OUNCECLK_PLUGIN_NAME};
-    rc = henOpenPlugin(&hen, &name, &g_ounceclkSrv);
-    serviceClose(&hen);
+Result ounceclkIpcRestartPlugin(void)
+{
+    Service hen;
+    Result rc = openHen(&hen);
+    if(R_SUCCEEDED(rc))
+    {
+        rc = henRunPluginAction(&hen, &g_ounceclkName, HenPluginAction_Restart);
+        serviceClose(&hen);
+    }
     return rc;
 }
 

@@ -20,6 +20,7 @@ class BaseGui : public tsl::Gui
     public:
         virtual void preDraw(tsl::gfx::Renderer* renderer);
         virtual u16 getHeaderHeight() { return 286; }
+        virtual const char* getActionOfX() { return nullptr; }
         virtual const char* getActionOfY() { return nullptr; }
         void update() override;
         tsl::elm::Element* createUI() override;

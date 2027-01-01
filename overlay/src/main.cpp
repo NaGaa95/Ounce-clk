@@ -15,12 +15,14 @@
 #include <ounceclk/client/ipc.h>
 #include "ui/gui/fatal_gui.h"
 #include "ui/gui/main_gui.h"
+#include "updater.h"
 
 class AppOverlay : public tsl::Overlay
 {
     public:
         void exitServices() override
         {
+            Updater::Stop();
             ounceclkIpcExit();
         }
 
@@ -58,11 +60,13 @@ class AppOverlay : public tsl::Overlay
                     "The overlay and the plugin\n\n"
                     "are from different versions.\n\n"
                     "\n"
-                    "Please install both again.",
+                    "Please reload kaiHEN,\n\n"
+                    "or install both again.",
                     std::string("Overlay " TARGET_VERSION "\nPlugin ") + version.version
                 );
             }
 
+            Updater::Start();
             return initially<MainGui>();
         }
 };

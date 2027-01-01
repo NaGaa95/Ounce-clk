@@ -25,6 +25,7 @@ class MainGui : public BaseMenuGui
     public:
         void listUI() override;
         void refresh() override;
+        const char* getActionOfX() override;
         const char* getActionOfY() override { return "Display"; }
         bool handleInput(u64 keysDown, u64 keysHeld, const HidTouchState& touchPos, HidAnalogStickState joyStickPosLeft, HidAnalogStickState joyStickPosRight) override;
 };

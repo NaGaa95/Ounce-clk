@@ -20,6 +20,7 @@ extern "C" {
 #include "../ipc.h"
 
 Result ounceclkIpcInitialize(void);
+Result ounceclkIpcRestartPlugin(void);
 void ounceclkIpcExit(void);
 
 Result ounceclkIpcGetVersion(OunceClkIpc_Version* out);

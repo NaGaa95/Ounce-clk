@@ -23,6 +23,8 @@ You need [kaiHEN](https://github.com/ouncebrew/kaihen) 1.0.0 or later and [Ultra
 1. Copy the `kaihen`, `switch` and `config` folders to your SD card.
 2. Reload kaiHEN.
 
+It looks for a new version every 12 hours. An arrow next to the title means that there is one, press `X` in the main menu to install it.
+
 > [!WARNING]
 > Don't use it together with another plugin that changes the clocks.
 
